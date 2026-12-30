@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Korea Trip · March 2027</title>
+  <meta name="description" content="Day-by-day map and Naver Map links for the March 2027 Seoul and Busan trip.">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Version 2, Dec 28, 2026</p>
+    <h1>Korea Trip · March 2027</h1>
+    <p class="sub">Seoul and Busan · Fri, Mar 19 – Mon, Mar 29, 2027</p>
+    <p class="hint">Tap a stop to open Naver Map. Tap a map marker to jump to that stop and open the same search.</p>
+  </header>
+
+  <nav class="day-nav" id="day-nav" aria-label="Trip days"></nav>
+
+  <section class="map-wrap" aria-label="Trip map">
+    <div class="map-toolbar">
+      <button type="button" id="fit-korea" class="chip">Korea map</button>
+      <button type="button" id="fit-day" class="chip">This day</button>
+      <span id="map-status" class="map-status"></span>
+    </div>
+    <div id="map" role="application" aria-label="Map of trip stops"></div>
+  </section>
+
+  <main id="days"></main>
+
+  <footer class="foot">
+    <p>Stops, times, and notes come from <cite>Korea Trip - March 2027</cite>, Version 2. Map links open Naver Map searches.</p>
+    <p>Booked: Expedia package (flights and Klaven Hotel) and Nampo Ocean 2 Heaven Hotel&amp;Spa. KTX, Sky Capsule, DMZ tour, and Secret Garden are not booked.</p>
+  </footer>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="itinerary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
