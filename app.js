@@ -7,8 +7,12 @@
   const koreaBtn = document.getElementById("fit-korea");
   const dayBtn = document.getElementById("fit-day");
 
-  function naverUrl(query) {
-    return "https://map.naver.com/p/search/" + encodeURIComponent(query);
+  function naverUrl(item) {
+    if (item && item.naverId) {
+      return "https://m.place.naver.com/place/" + item.naverId + "/home?locale=en";
+    }
+    const query = typeof item === "string" ? item : (item && item.query) || "";
+    return "https://m.place.naver.com/place/list?query=" + encodeURIComponent(query) + "&locale=en";
   }
 
   function flagBadges(flags) {
@@ -24,18 +28,18 @@
 
   function renderStop(stop, day) {
     const alts = (stop.alts || []).map(function (alt) {
-      return '<li><a href="' + naverUrl(alt.query) + '" target="_blank" rel="noopener noreferrer">' + alt.name + "</a></li>";
+      return '<li><a href="' + naverUrl(alt) + '" target="_blank" rel="noopener noreferrer">' + alt.name + "</a></li>";
     }).join("");
     return (
       '<article class="stop" id="stop-' + stop.id + '" data-stop="' + stop.id + '" data-day="' + day.id + '">' +
         '<div class="stop-head">' +
           (stop.time ? '<span class="stop-time">' + stop.time + "</span>" : "") +
-          '<a class="place" href="' + naverUrl(stop.query) + '" target="_blank" rel="noopener noreferrer">' + stop.name + "</a>" +
+          '<a class="place" href="' + naverUrl(stop) + '" target="_blank" rel="noopener noreferrer">' + stop.name + "</a>" +
           flagBadges(stop.flags) +
         "</div>" +
         (stop.note ? '<p class="stop-note">' + stop.note + "</p>" : "") +
         (alts ? '<ul class="alts">' + alts + "</ul>" : "") +
-        '<p class="stop-meta">Naver Map search: ' + stop.query + "</p>" +
+        '<p class="stop-meta">Naver Map: ' + stop.query + "</p>" +
       "</article>"
     );
   }
@@ -72,7 +76,7 @@
     const marker = L.marker([stop.lat, stop.lon]).addTo(map);
     marker.bindPopup(
       "<strong>" + day.date + "</strong><br>" +
-      '<a href="' + naverUrl(stop.query) + '" target="_blank" rel="noopener noreferrer">' + stop.name + "</a>"
+      '<a href="' + naverUrl(stop) + '" target="_blank" rel="noopener noreferrer">' + stop.name + "</a>"
     );
     marker.on("click", function () {
       focusStop(stop.id, true);
