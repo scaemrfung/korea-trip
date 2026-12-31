@@ -165,6 +165,24 @@
 
   fitKorea();
 
+  const backToTop = document.getElementById("back-to-top");
+  const mapWrap = document.querySelector(".map-wrap");
+
+  function updateBackToTop() {
+    const pastMap = mapWrap
+      ? mapWrap.getBoundingClientRect().bottom < 72
+      : window.scrollY > 480;
+    backToTop.hidden = !pastMap;
+  }
+
+  backToTop.addEventListener("click", function () {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  window.addEventListener("resize", updateBackToTop);
+  updateBackToTop();
+
   window.TRIP_APP = {
     naverUrl: naverUrl,
     focusStop: focusStop,

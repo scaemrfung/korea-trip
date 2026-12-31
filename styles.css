@@ -101,7 +101,7 @@ h1 {
   box-shadow: var(--shadow);
 }
 
-main { padding: 8px 12px 32px; }
+main { padding: 8px 12px 72px; }
 
 .day {
   background: var(--paper);
@@ -171,9 +171,34 @@ main { padding: 8px 12px 32px; }
 .badge.backup { background: #eee; color: #444; }
 
 .foot {
-  padding: 8px 16px 36px;
+  padding: 8px 16px 72px;
   font-size: 0.92rem;
 }
+
+.back-to-top {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 30;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.back-to-top:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.back-to-top[hidden] { display: none; }
 
 .leaflet-popup-content { margin: 10px 12px; font-size: 15px; }
 .leaflet-popup-content a { color: var(--coral); font-weight: 700; }
@@ -181,4 +206,15 @@ main { padding: 8px 12px 32px; }
 @media (min-width: 720px) {
   h1 { font-size: 2.1rem; }
   #map { height: 420px; }
+}
+
+@media (min-width: 900px) {
+  .back-to-top {
+    right: max(24px, calc((100vw - 720px) / 2 - 72px));
+    bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
