@@ -50,6 +50,12 @@ h1 {
 .sub, .hint, .foot p, .day-pace, .stop-note, .stop-meta {
   color: var(--muted);
 }
+.updated {
+  margin: 8px 0 0;
+  color: var(--navy);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
 .sub { margin: 8px 0 0; }
 .hint { margin: 8px 0 0; font-size: 0.95rem; }
 
